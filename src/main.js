@@ -8,6 +8,10 @@ form.addEventListener("submit", async (evento) => {
 
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nome)}&count=1&language=it`
   const risposta = await fetch(url)
+  const dati = await risposta.json()
   console.log("Città cercata: " + nome + "." + "\n" + "Sei proprio un Baka! (>.<), non puoi cliccarmi cosi!!! Ecco i tuoi dati (O.O):")
-  console.log(risposta)
+  const citta = dati.results[0]
+  risultato.textContent = `${citta.name}: LAT ${citta.latitude}, LONG ${citta.longitude}`
+  console.log("Coordinate trovate: \n" + `${citta.name}: LAT ${citta.latitude}, LONG ${citta.longitude}`)
+
 })
